@@ -112,14 +112,14 @@ export async function GET() {
     </div>
   </section>`;
 
-  // Latest stories grid
+  // Latest stories grid (skip section when everything is already featured)
   const latestItems = latest.slice(feat ? 3 : 0);
-  const latestHtml = `<section>
+  const latestHtml = latestItems.length ? `<section>
     <div class="sec-head"><h2>Latest Stories</h2></div>
     <div class="articles-grid" style="margin-top:0;">
-      ${latestItems.map((a) => cardHtml(a)).join("") || `<p style="color:var(--muted)">New guides are published daily — check back soon.</p>`}
+      ${latestItems.map((a) => cardHtml(a)).join("")}
     </div>
-  </section>`;
+  </section>` : "";
 
   // Tool CTA (external link slot)
   const toolHtml = `<section>
