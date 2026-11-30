@@ -1,0 +1,39 @@
+html {
+  overflow-x: hidden;
+}
+
+.static-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  color: #3a3535;
+  line-height: 1.8;
+  font-family: 'Quicksand', system-ui, sans-serif;
+  background: #fef9f4;
+}
+.static-page-inner h1 {
+  font-family: 'Lora', serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #3a3535;
+}
+.static-page-inner h2 {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+  color: #3a3535;
+}
+.static-page-inner p {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #5a5454;
+}
+.static-page-inner a {
+  color: #e8856e;
+  text-decoration: underline;
+}
+.static-page-inner a:hover {
+  color: #c96b56;
+}

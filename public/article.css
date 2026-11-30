@@ -1,0 +1,177 @@
+/* GeoCompass article content styles — dark mission-control theme */
+.article-content {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #c7d2e2;
+  max-width: 100%;
+}
+
+.article-content h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 2.6rem 0 1rem;
+  color: #e6edf7;
+  border-left: 3px solid #38e1ff;
+  padding-left: 14px;
+  letter-spacing: -0.3px;
+  word-break: break-all;
+}
+
+.article-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin: 2rem 0 0.8rem;
+  color: #dbe4f0;
+  word-break: break-all;
+}
+
+.article-content h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.6rem;
+  color: #dbe4f0;
+}
+
+.article-content p {
+  margin-bottom: 1.2rem;
+  font-size: 1.02rem;
+}
+
+.article-content p:first-of-type {
+  font-size: 1.1rem;
+  color: #d5deeb;
+}
+
+.article-content ul, .article-content ol {
+  margin: 1rem 0 1.5rem;
+  padding-left: 26px;
+}
+
+.article-content ul { list-style: disc; }
+.article-content ol { list-style: decimal; }
+
+.article-content li {
+  margin-bottom: 0.55rem;
+  line-height: 1.75;
+}
+
+.article-content li::marker {
+  color: #38e1ff;
+}
+
+.article-content a {
+  color: #38e1ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(56, 225, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: all 0.2s;
+}
+
+.article-content a:hover {
+  color: #b6f36a;
+  text-decoration-color: rgba(182, 243, 106, 0.5);
+}
+
+.article-content strong {
+  color: #e6edf7;
+  font-weight: 600;
+}
+
+.article-content em {
+  color: #aab8cc;
+}
+
+.article-content blockquote {
+  margin: 1.6rem 0;
+  padding: 14px 20px;
+  background: rgba(56, 225, 255, 0.06);
+  border-left: 3px solid #38e1ff;
+  border-radius: 0 10px 10px 0;
+  color: #aab8cc;
+  font-style: italic;
+}
+
+.article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.article-content th {
+  background: #101b2e;
+  color: #38e1ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid #1e2d45;
+}
+
+.article-content td {
+  padding: 10px 14px;
+  border: 1px solid #1e2d45;
+  color: #c7d2e2;
+}
+
+.article-content tr:nth-child(even) td {
+  background: rgba(16, 27, 46, 0.4);
+}
+
+.article-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  background: #101b2e;
+  border: 1px solid #1e2d45;
+  color: #b6f36a;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.article-content pre {
+  background: #0a1120;
+  border: 1px solid #1e2d45;
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+}
+
+.article-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #c7d2e2;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.article-content hr {
+  border: none;
+  border-top: 1px solid #1e2d45;
+  margin: 2.2rem 0;
+}
+
+.article-content img {
+  border-radius: 10px;
+  margin: 1.4rem 0;
+}
+
+/* tool link placeholder styling (backfill target) */
+.article-content a[href*="ai-tool-placeholder.example.com"] {
+  color: #b6f36a;
+  font-weight: 600;
+}

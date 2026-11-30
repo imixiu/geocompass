@@ -1,0 +1,9 @@
+# GeoCompass — new-site policy: Googlebot held back until site matures (fleet convention,
+# avoids early Google spam penalties). Bing/IndexNow open from day one.
+User-agent: Googlebot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://geocompass.jinbaiwm.workers.dev/sitemap/sitemapindex.xml

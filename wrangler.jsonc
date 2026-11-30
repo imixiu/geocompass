@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "geocompass",
+  "account_id": "5f759e410add8ee0dd2a407fb6354376",
+  "compatibility_date": "2025-06-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "SITE_DOMAIN": "geocompass.jinbaiwm.workers.dev"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "geocompass"
+    }
+  ]
+}
