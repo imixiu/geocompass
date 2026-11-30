@@ -1,49 +1,45 @@
-/* GeoCompass article content styles — dark mission-control theme */
+/* GeoCompass article content styles — clean corporate light theme (progress.com-like) */
 .article-content {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.02rem;
-  line-height: 1.85;
-  color: #c7d2e2;
+  line-height: 1.8;
+  color: #383f55;
   max-width: 100%;
 }
 
 .article-content h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.55rem;
-  font-weight: 700;
-  margin: 2.6rem 0 1rem;
-  color: #e6edf7;
-  border-left: 3px solid #38e1ff;
-  padding-left: 14px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2.4rem 0 1rem;
+  color: #000;
   letter-spacing: -0.3px;
+  line-height: 1.35;
   word-break: break-all;
 }
 
 .article-content h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  margin: 2rem 0 0.8rem;
-  color: #dbe4f0;
+  margin: 1.9rem 0 0.8rem;
+  color: #14181f;
   word-break: break-all;
 }
 
 .article-content h4 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 600;
   margin: 1.5rem 0 0.6rem;
-  color: #dbe4f0;
+  color: #14181f;
 }
 
 .article-content p {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.15rem;
   font-size: 1.02rem;
 }
 
 .article-content p:first-of-type {
   font-size: 1.1rem;
-  color: #d5deeb;
+  color: #2c3345;
 }
 
 .article-content ul, .article-content ol {
@@ -56,43 +52,36 @@
 
 .article-content li {
   margin-bottom: 0.55rem;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .article-content li::marker {
-  color: #38e1ff;
+  color: #054bff;
 }
 
 .article-content a {
-  color: #38e1ff;
+  color: #054bff;
   text-decoration: underline;
-  text-decoration-color: rgba(56, 225, 255, 0.35);
+  text-decoration-color: rgba(5, 75, 255, 0.3);
   text-underline-offset: 3px;
-  transition: all 0.2s;
 }
 
 .article-content a:hover {
-  color: #b6f36a;
-  text-decoration-color: rgba(182, 243, 106, 0.5);
+  text-decoration-color: #054bff;
 }
 
 .article-content strong {
-  color: #e6edf7;
+  color: #14181f;
   font-weight: 600;
-}
-
-.article-content em {
-  color: #aab8cc;
 }
 
 .article-content blockquote {
   margin: 1.6rem 0;
   padding: 14px 20px;
-  background: rgba(56, 225, 255, 0.06);
-  border-left: 3px solid #38e1ff;
-  border-radius: 0 10px 10px 0;
-  color: #aab8cc;
-  font-style: italic;
+  background: #f2f6ff;
+  border-left: 3px solid #054bff;
+  border-radius: 0 5px 5px 0;
+  color: #46506b;
 }
 
 .article-content blockquote p:last-child {
@@ -109,42 +98,39 @@
 }
 
 .article-content th {
-  background: #101b2e;
-  color: #38e1ff;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  background: #f0f2f5;
+  color: #14181f;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-align: left;
   padding: 10px 14px;
-  border: 1px solid #1e2d45;
+  border: 1px solid #e3e6ee;
 }
 
 .article-content td {
   padding: 10px 14px;
-  border: 1px solid #1e2d45;
-  color: #c7d2e2;
+  border: 1px solid #e3e6ee;
+  color: #383f55;
 }
 
 .article-content tr:nth-child(even) td {
-  background: rgba(16, 27, 46, 0.4);
+  background: #fafbfc;
 }
 
 .article-content code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
   font-size: 0.86em;
-  background: #101b2e;
-  border: 1px solid #1e2d45;
-  color: #b6f36a;
+  background: #f0f2f5;
+  border: 1px solid #e3e6ee;
+  color: #b42318;
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .article-content pre {
-  background: #0a1120;
-  border: 1px solid #1e2d45;
-  border-radius: 10px;
+  background: #f7f8fa;
+  border: 1px solid #e3e6ee;
+  border-radius: 5px;
   padding: 16px 18px;
   overflow-x: auto;
   margin: 1.4rem 0;
@@ -154,24 +140,23 @@
   background: none;
   border: none;
   padding: 0;
-  color: #c7d2e2;
+  color: #2c3345;
   font-size: 0.85rem;
   line-height: 1.6;
 }
 
 .article-content hr {
   border: none;
-  border-top: 1px solid #1e2d45;
+  border-top: 1px solid #e3e6ee;
   margin: 2.2rem 0;
 }
 
 .article-content img {
-  border-radius: 10px;
+  border-radius: 5px;
   margin: 1.4rem 0;
 }
 
 /* tool link placeholder styling (backfill target) */
 .article-content a[href*="ai-tool-placeholder.example.com"] {
-  color: #b6f36a;
   font-weight: 600;
 }

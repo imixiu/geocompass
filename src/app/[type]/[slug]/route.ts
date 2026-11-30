@@ -78,7 +78,7 @@ export async function GET(
   if (related.length > 0) {
     const relCards = related.slice(0, 4).map(r => {
       const rt = escapeHtml(r.title ?? r.short_title ?? "");
-      const rimg = r.img ? `<img src="${escapeHtml(r.img)}" alt="${rt}" loading="lazy" width="300" height="160">` : `<div style="height:160px;background:linear-gradient(135deg,#101b2e,#16233a);"></div>`;
+      const rimg = r.img ? `<img src="${escapeHtml(r.img)}" alt="${rt}" loading="lazy" width="300" height="160">` : `<div style="height:160px;background:linear-gradient(135deg,#eef1f6,#e3e8f2);"></div>`;
       return `<a href="/${type}/${escapeHtml(r.short_title ?? "")}" class="a-card">${rimg}<div class="a-card-body"><h3>${rt}</h3></div></a>`;
     }).join("");
     relatedHtml = `<div class="related-section"><h3>Related Articles</h3><div class="related-grid">${relCards}</div></div>`;
@@ -97,7 +97,7 @@ export async function GET(
 
   const html = renderedHeader + `<main class="article-wrap" style="max-width:820px;">
     ${breadcrumb}
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:2.2rem;line-height:1.3;margin-bottom:16px;word-break:break-all;">${escapeHtml(title)}</h1>
+    <h1 style="font-size:2.2rem;line-height:1.3;margin-bottom:16px;word-break:break-all;">${escapeHtml(title)}</h1>
     ${metaHtml}
     ${article.img ? `<img src="${escapeHtml(article.img)}" alt="${escapeHtml(title)}" style="width:100%;border-radius:var(--radius);margin-bottom:32px;" width="820" height="460">` : ""}
     <div class="article-content">${stripInlineStyles(article.body ?? "")}</div>

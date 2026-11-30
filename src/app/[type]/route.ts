@@ -41,7 +41,7 @@ export async function GET(
   for (const a of articles) {
     const t = escapeHtml(a.title ?? a.short_title ?? "");
     const href = `/${rawType}/${escapeHtml(a.short_title ?? "")}`;
-    const img = a.img ? `<img src="${escapeHtml(a.img)}" alt="${t}" loading="lazy" width="400" height="200">` : `<div style="height:200px;background:linear-gradient(135deg,#101b2e,#16233a);"></div>`;
+    const img = a.img ? `<img src="${escapeHtml(a.img)}" alt="${t}" loading="lazy" width="400" height="200">` : `<div style="height:200px;background:linear-gradient(135deg,#eef1f6,#e3e8f2);"></div>`;
     const desc = a.description ? escapeHtml(a.description).slice(0, 120) : "";
     cards += `<a href="${href}" class="a-card">${img}<div class="a-card-body"><h3>${t}</h3><p>${desc}</p></div></a>`;
   }
@@ -55,7 +55,7 @@ export async function GET(
   }
 
   const html = renderedHeader + `<main class="article-wrap">
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:2rem;margin-bottom:8px;">${escapeHtml(topicInfo?.icon ?? "")} ${escapeHtml(title)}</h1>
+    <h1 style="font-size:2rem;margin-bottom:8px;">${escapeHtml(title)}</h1>
     <p style="color:var(--muted);margin-bottom:32px;font-size:1.05rem;">${escapeHtml(description)}</p>
     <div class="articles-grid">${cards}</div>${pagination}</main>` + FOOTER_TEMPLATE;
 

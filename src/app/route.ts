@@ -9,55 +9,47 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+function fmtDate(d: string | null): string {
+  if (!d) return "";
+  try {
+    return new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  } catch { return ""; }
+}
+
 const HOME_CSS = `
-.hero{position:relative;padding:72px 0 56px;overflow:hidden;}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;line-height:1.08;letter-spacing:-1.5px;margin:14px 0 18px;}
-.hero h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--lime) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero-sub{color:var(--muted);font-size:1.05rem;max-width:520px;margin-bottom:28px;}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:linear-gradient(135deg,var(--cyan),#1ea8c9);color:#04121a;border-radius:99px;font-weight:700;font-size:14px;box-shadow:var(--glow);transition:all .2s;}
-.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.12);}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border:1px solid var(--border);color:var(--text);border-radius:99px;font-weight:600;font-size:14px;transition:all .2s;background:var(--panel);}
-.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
-.compass-wrap{display:flex;justify-content:center;align-items:center;}
-.compass{width:min(320px,70vw);aspect-ratio:1;border-radius:50%;position:relative;background:conic-gradient(from 0deg,var(--cyan),var(--violet),var(--lime),var(--amber),var(--cyan));animation:spin 14s linear infinite;padding:2px;}
-.compass-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#101c30,#070b14 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--border);}
-.compass-inner .c-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--faint);text-transform:uppercase;}
-.compass-inner .c-value{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;color:var(--text);line-height:1;}
-.compass-inner .c-sub{font-size:12px;color:var(--muted);}
-.compass-needle{position:absolute;top:8%;left:50%;width:3px;height:26%;background:linear-gradient(180deg,var(--cyan),transparent);transform:translateX(-50%);border-radius:2px;z-index:2;}
-@keyframes spin{to{transform:rotate(360deg);}}
-.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--panel);}
-.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:0 auto;}
-.stat{padding:22px 24px;text-align:center;border-right:1px solid var(--border);}
-.stat:last-child{border-right:none;}
-.stat .s-num{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;color:var(--cyan);}
-.stat .s-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-top:4px;}
-.section{max-width:1200px;margin:0 auto;padding:56px 24px 0;}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;}
-.section-head h2{font-family:'Space Grotesk',sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:-0.4px;}
-.section-head a{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);}
-.topic-bento{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;}
-.topic-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .22s;position:relative;overflow:hidden;}
-.topic-card:hover{transform:translateY(-3px);border-color:var(--tc-accent);box-shadow:0 10px 28px rgba(0,0,0,.4);}
-.topic-card .t-icon{font-size:24px;margin-bottom:10px;}
-.topic-card h3{font-family:'Space Grotesk',sans-serif;font-size:.98rem;font-weight:600;margin-bottom:6px;color:var(--text);}
-.topic-card p{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:10px;}
-.topic-card .t-count{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--tc-accent);letter-spacing:1px;}
-.authors-strip{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;}
-.author-chip{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;}
-.author-chip img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border);transition:border-color .2s;}
-.author-chip:hover img{border-color:var(--cyan);}
-.author-chip span{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.3;}
-.author-chip .ini{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;color:#04121a;font-weight:700;font-size:22px;font-family:'Space Grotesk',sans-serif;}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}.compass-wrap{order:-1;}.stats-inner{grid-template-columns:repeat(2,1fr);}.stat:nth-child(2){border-right:none;}.stat:nth-child(-n+2){border-bottom:1px solid var(--border);}}
+.home-wrap{max-width:1140px;margin:0 auto;padding:40px 24px 0;}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 20px;flex-wrap:wrap;}
+.sec-head h2{font-size:1.9rem;font-weight:500;letter-spacing:-0.4px;color:#000;}
+.sec-head a{font-size:13px;font-weight:600;color:var(--cyan);}
+.sec-head a:hover{text-decoration:underline;}
+
+.featured{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-bottom:56px;}
+.f-main{background:var(--navy);border-radius:var(--radius);padding:38px 36px;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;transition:background .15s;}
+.f-main:hover{background:#001a55;}
+.f-main .f-topic{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8fadff;margin-bottom:14px;}
+.f-main h3{font-size:1.75rem;font-weight:500;line-height:1.3;color:#fff;letter-spacing:-0.3px;margin-bottom:12px;}
+.f-main .f-date{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:14px;}
+.f-main .f-ex{font-size:.95rem;color:rgba(255,255,255,0.8);line-height:1.65;margin-bottom:22px;max-width:560px;}
+.f-btn{display:inline-block;padding:11px 22px;background:var(--cyan);color:#fff;border-radius:var(--radius);font-weight:600;font-size:13px;letter-spacing:0.4px;transition:background .15s;width:fit-content;}
+.f-btn:hover{background:#0440d6;}
+.f-side{display:flex;flex-direction:column;gap:20px;}
+.f-side .a-card{flex:1;justify-content:center;}
+
+.topics-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px;}
+.topic-pill{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:10px 18px;font-size:14px;font-weight:600;color:var(--cyan);transition:all .15s;}
+.topic-pill:hover{border-color:var(--cyan);background:#f2f6ff;}
+.topic-pill .n{color:var(--faint);font-weight:400;font-size:12.5px;margin-left:6px;}
+
+.tool-cta{background:var(--navy);border-radius:var(--radius);padding:34px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap;}
+.tool-cta h3{font-size:1.35rem;font-weight:500;color:#fff;margin-bottom:6px;}
+.tool-cta p{font-size:.92rem;color:rgba(255,255,255,0.72);max-width:560px;}
+@media(max-width:860px){.featured{grid-template-columns:1fr;}.f-main{min-height:auto;padding:28px 24px;}.f-main h3{font-size:1.4rem;}}
 `;
 
 export async function GET() {
   const [stats, latest, authors] = await Promise.all([
     getSiteStats(),
-    getLatestArticles(6),
+    getLatestArticles(9),
     getAllAuthors(),
   ]);
 
@@ -66,7 +58,7 @@ export async function GET() {
     .replace("{{DESCRIPTION}}", escapeHtml(SITE_DESCRIPTION))
     .replace("{{CANONICAL}}", `${SITE_ORIGIN}/`)
     .replace("{{OG_META}}", [
-      `<meta property="og:title" content="${SITE_NAME} — Navigate the AI Search Era">`,
+      `<meta property="og:title" content="${SITE_NAME} — SEO & GEO Playbooks">`,
       `<meta property="og:description" content="${escapeHtml(SITE_DESCRIPTION)}">`,
       `<meta property="og:type" content="website">`,
       `<meta property="og:url" content="${SITE_ORIGIN}/">`,
@@ -74,107 +66,78 @@ export async function GET() {
     ].join("\n    "))
     .replace("</head>", `<style>${HOME_CSS}</style>\n</head>`);
 
-  // Latest articles — real DB rows
-  const latestCards = latest.map((a) => {
+  const authorName = (slug: string | null) =>
+    authors.find((x) => x.slug === slug)?.name || (slug ?? "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const cardHtml = (a: any, withMeta = true) => {
     const type = a.type ?? "guides";
     const topic = TOPICS[type];
-    const accent = topic?.accent ?? "#38e1ff";
     const title = escapeHtml(a.title ?? a.short_title ?? "");
-    const desc = escapeHtml((a.description ?? "").slice(0, 130));
+    const desc = escapeHtml((a.description ?? "").slice(0, 140));
     const href = `/${type}/${escapeHtml(a.short_title ?? "")}`;
-    const img = a.img
-      ? `<img src="${escapeHtml(a.img)}" alt="${title}" loading="lazy" width="400" height="180">`
+    const img = a.img ? `<img src="${escapeHtml(a.img)}" alt="${title}" loading="lazy" width="400" height="180">` : "";
+    const meta = withMeta
+      ? `<div class="meta">${escapeHtml(authorName(a.author))} · ${fmtDate(a.published_time)}</div>`
       : "";
-    return `<a href="${href}" class="a-card" style="--card-accent:${accent}">${img}<div class="a-card-body"><div class="chip">${topic?.icon ?? ""} ${escapeHtml(topic?.label ?? type)}</div><h3>${title}</h3><p>${desc}</p></div></a>`;
-  }).join("");
+    return `<a href="${href}" class="a-card" style="--card-accent:${topic?.accent ?? "#054bff"}">${img}<div class="a-card-body"><div class="chip">${escapeHtml(topic?.label ?? type)}</div><h3>${title}</h3><p>${desc}</p>${meta}</div></a>`;
+  };
 
-  // Category bento — counts from DB
-  const topicCards = Object.entries(TOPICS).map(([key, t]) => {
-    const count = stats.byType[key] ?? 0;
-    return `<a href="/${key}" class="topic-card" style="--tc-accent:${t.accent}">
-      <div class="t-icon">${t.icon}</div>
-      <h3>${escapeHtml(t.label)}</h3>
-      <p>${escapeHtml(t.description.slice(0, 90))}${t.description.length > 90 ? "…" : ""}</p>
-      <div class="t-count">${count} ${count === 1 ? "guide" : "guides"}</div>
-    </a>`;
-  }).join("");
-
-  // Authors strip — real DB avatars
-  const authorChips = authors
-    .filter((a) => a.slug !== "team")
-    .slice(0, 8)
-    .map((a) => {
-      const name = escapeHtml(a.name ?? "");
-      const img = a.img
-        ? `<img src="${escapeHtml(a.img)}" alt="${name}" loading="lazy" width="64" height="64">`
-        : `<div class="ini">${(a.name ?? "?").charAt(0).toUpperCase()}</div>`;
-      return `<a href="/author/${escapeHtml(a.slug ?? "")}" class="author-chip">${img}<span>${name}</span></a>`;
-    }).join("");
-
-  const updatedDate = latest[0]?.published_time
-    ? new Date(latest[0].published_time).toISOString().slice(0, 10)
-    : new Date().toISOString().slice(0, 10);
-
-  const html = renderedHeader + `
-<section class="hero">
-  <div class="hero-grid">
-    <div>
-      <div class="kicker">// SEO &amp; GEO INTELLIGENCE BASE</div>
-      <h1>Navigate the<br><span class="grad">AI Search Era.</span></h1>
-      <p class="hero-sub">Classic SEO is splitting in two: blue links and AI answers. GeoCompass maps both — practitioner playbooks for rankings, AI Overviews, and getting cited by generative engines.</p>
-      <div class="hero-ctas">
-        <a href="/ai-geo" class="btn-primary">Start with AI / GEO →</a>
-        <a href="/how-to" class="btn-ghost">Browse How-To Guides</a>
+  // Featured: latest article as navy hero, next two as side cards
+  const [feat, ...rest] = latest;
+  let featuredHtml = "";
+  if (feat) {
+    const fTopic = TOPICS[feat.type ?? "guides"];
+    featuredHtml = `<section>
+      <div class="sec-head"><h2>Featured Stories</h2><a href="/ai-geo">Browse all articles</a></div>
+      <div class="featured">
+        <a class="f-main" href="/${feat.type}/${escapeHtml(feat.short_title ?? "")}">
+          <div class="f-topic">${escapeHtml(fTopic?.label ?? feat.type ?? "")}</div>
+          <h3>${escapeHtml(feat.title ?? "")}</h3>
+          <div class="f-date">${fmtDate(feat.published_time)} · ${escapeHtml(authorName(feat.author))}</div>
+          <div class="f-ex">${escapeHtml((feat.description ?? "").slice(0, 220))}</div>
+          <span class="f-btn">READ ARTICLE</span>
+        </a>
+        <div class="f-side">${rest.slice(0, 2).map((a) => cardHtml(a, false)).join("")}</div>
       </div>
+    </section>`;
+  }
+
+  // Topics row with counts
+  const topicsHtml = `<section>
+    <div class="sec-head"><h2>Blog Topics</h2></div>
+    <div class="topics-row">
+      ${Object.entries(TOPICS).map(([key, t]) =>
+        `<a class="topic-pill" href="/${key}">${escapeHtml(t.label)}<span class="n">${stats.byType[key] ?? 0}</span></a>`
+      ).join("")}
     </div>
-    <div class="compass-wrap">
-      <div class="compass">
-        <div class="compass-needle"></div>
-        <div class="compass-inner">
-          <div class="c-label">Guides Published</div>
-          <div class="c-value">${stats.total}</div>
-          <div class="c-sub">updated ${updatedDate}</div>
-        </div>
+  </section>`;
+
+  // Latest stories grid
+  const latestItems = latest.slice(feat ? 3 : 0);
+  const latestHtml = `<section>
+    <div class="sec-head"><h2>Latest Stories</h2></div>
+    <div class="articles-grid" style="margin-top:0;">
+      ${latestItems.map((a) => cardHtml(a)).join("") || `<p style="color:var(--muted)">New guides are published daily — check back soon.</p>`}
+    </div>
+  </section>`;
+
+  // Tool CTA (external link slot)
+  const toolHtml = `<section>
+    <div class="tool-cta">
+      <div>
+        <h3>Free AI-Search &amp; SEO Tools</h3>
+        <p>Our companion toolkit for GEO audits, AI-visibility tracking and on-page checks — built by the same team.</p>
       </div>
+      <a class="f-btn" href="${TOOL_LINK_PLACEHOLDER}">EXPLORE TOOLKIT</a>
     </div>
-  </div>
-</section>
+  </section>`;
 
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat"><div class="s-num">${stats.total}</div><div class="s-label">Guides</div></div>
-    <div class="stat"><div class="s-num">${Object.keys(stats.byType).length || Object.keys(TOPICS).length}</div><div class="s-label">Topics</div></div>
-    <div class="stat"><div class="s-num">${Math.max(authors.length - 1, 0)}</div><div class="s-label">Experts</div></div>
-    <div class="stat"><div class="s-num">Daily</div><div class="s-label">Cadence</div></div>
-  </div>
-</div>
-
-<section class="section">
-  <div class="section-head">
-    <h2>Latest Dispatches</h2>
-    <a href="/ai-geo">ALL ARTICLES →</a>
-  </div>
-  <div class="articles-grid">${latestCards || `<p style="color:var(--muted)">First guides are being published — check back shortly.</p>`}</div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2>Topics</h2></div>
-  <div class="topic-bento">${topicCards}</div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2>The Team</h2><a href="/author/team">MEET EVERYONE →</a></div>
-  <div class="authors-strip">${authorChips}</div>
-</section>
-
-<section class="section" style="padding-bottom:8px;">
-  <div class="tool-box">
-    <span class="kicker">// RECOMMENDED TOOLKIT</span>
-    <h4>Free AI-Search &amp; SEO Tools</h4>
-    <p>Our companion toolkit for GEO audits, AI-visibility tracking and on-page checks. <a href="${TOOL_LINK_PLACEHOLDER}">Explore the toolkit →</a></p>
-  </div>
-</section>
-` + FOOTER_TEMPLATE;
+  const html = renderedHeader + `<main class="home-wrap">
+    ${featuredHtml}
+    ${topicsHtml}
+    ${latestHtml}
+    ${toolHtml}
+  </main>` + FOOTER_TEMPLATE;
 
   return new Response(html, {
     headers: {

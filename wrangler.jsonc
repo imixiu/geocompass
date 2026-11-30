@@ -10,7 +10,8 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "SITE_DOMAIN": "geocompass.jinbaiwm.workers.dev"
+    "SITE_DOMAIN": "geocompass.jinbaiwm.workers.dev",
+    "CACHE_VERSION": "2"
   },
   "services": [
     {
